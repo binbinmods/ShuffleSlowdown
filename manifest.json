@@ -1,0 +1,9 @@
+{
+  "name": "Shuffle_Slowdown",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/binbinmods/ShuffleSlowdown",
+  "description": "A mod that DescriptionToReplace",
+  "dependencies": [
+    "BepInEx-BepInExPack_AcrossTheObelisk-5.4.23"
+  ]
+}

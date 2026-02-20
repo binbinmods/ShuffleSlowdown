@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using Obeliskial_Essentials;
 // using static ShuffleSlowdown.EssentialsCompatibility;
 
 
@@ -51,6 +52,8 @@ namespace ShuffleSlowdown
         public static ConfigEntry<bool> EnableDebugging { get; set; }
         public static ConfigEntry<int> ModSpeed { get; set; }
         public static ConfigEntry<int> ModIterations { get; set; }
+        public static ConfigEntry<bool> DisableShuffle { get; set; }
+        public static ConfigEntry<bool> DisablePairsShuffle { get; set; }
         // public static ConfigEntry<bool> EnablePerkChangeWhenever { get; set; }
 
         public static string PluginName;
@@ -76,9 +79,20 @@ namespace ShuffleSlowdown
             EnableDebugging = Config.Bind(new ConfigDefinition(modName, "EnableDebugging"), false, new ConfigDescription("Enables the debugging"));
             ModSpeed = Config.Bind(new ConfigDefinition(modName, "ModSpeed"), 10, new ConfigDescription("Speed of the cardpack Shuffler. 10 is the default, 1 is the slowest. 100 is the fastest."));
             ModIterations = Config.Bind(new ConfigDefinition(modName, "ModIterations"), 10, new ConfigDescription("Iterations of the cardpack Shuffler. 10 is the default, 1 is the fewest`. 100 is the most."));
-            // DevMode = Config.Bind(new ConfigDefinition("DespairMode", "DevMode"), false, new ConfigDescription("Enables all of the things for testing."));
+            DisableShuffle = Config.Bind(new ConfigDefinition(modName, "DisableShuffle"), false, new ConfigDescription("Disables the shuffling of the cardpack. Makes it so you should always win."));
+            // DisablePairsShuffle = Config.Bind(new ConfigDefinition(modName, "DisablePairsShuffle"), false, new ConfigDescription("Disables the shuffling of the card pairs during the matching minigame. Makes it so you should always win."));
+
             ModSpeed.Value = Mathf.Clamp(ModSpeed.Value, 1, 100);
             ModIterations.Value = Mathf.Clamp(ModIterations.Value, 1, 100);
+
+            ModSpeed.SettingChanged += (s, e) =>
+            {
+                ModSpeed.Value = Mathf.Clamp(ModSpeed.Value, 1, 100);
+            };
+            ModIterations.SettingChanged += (s, e) =>
+            {
+                ModIterations.Value = Mathf.Clamp(ModIterations.Value, 1, 100);
+            };
             // apply patches, this functionally runs all the code for Harmony, running your mod
             PluginName = PluginInfo.PLUGIN_NAME;
             PluginVersion = PluginInfo.PLUGIN_VERSION;

@@ -4,8 +4,6 @@ using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Configuration;
 using HarmonyLib;
-using static Obeliskial_Essentials.Essentials;
-using static Obeliskial_Essentials.CardDescriptionNew;
 using BepInEx.Bootstrap;
 using System;
 using System.Collections.Generic;

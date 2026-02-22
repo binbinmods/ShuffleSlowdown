@@ -1,6 +1,6 @@
 {
   "name": "Shuffle_Slowdown",
-  "version_number": "1.0.0",
+  "version_number": "1.0.1",
   "website_url": "https://github.com/binbinmods/ShuffleSlowdown",
   "description": "A mod that lets you slow down or speed up the shuffling of cards in the card player minigame. Does not work for matching game.",
   "dependencies": [

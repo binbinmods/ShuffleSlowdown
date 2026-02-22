@@ -1,6 +1,6 @@
 # Shuffle Slowdown
 
-This is a simple mod that does ...
+This is a simple mod that slows down shuffling.
 
 To change the configs, just open up the config menu by pressing F5 and then changing the appropriate values. Restarting the game is only necessary when enabling/disabling the mod.
 
@@ -11,7 +11,10 @@ This has not been tested in multiplayer yet, so let me know if there are any iss
 | Config          | Default | Explanation                                                                                 |
 | :-------------- | :-----: | :------------------------------------------------------------------------------------------ |
 | EnableMod       |  true   | Enables the mod. Restart the game after changing this.                                      |
-| EnableDebugging |  true   | Enables debugging for if errors occur. Please enable this before submitting a LogOutput.log |
+| EnableDebugging |  false  | Enables debugging for if errors occur. Please enable this before submitting a LogOutput.log |
+| ModSpeed        |   10,   | Speed of the cardpack Shuffler. 10 is the default, 1 is the slowest. 100 is the fastest     |
+| ModIterations   |   10,   | Iterations of the cardpack Shuffler. 10 is the default, 1 is the fewest`. 100 is the most   |
+| DisableShuffle  | false,  | Disables the shuffling of the cardpack. Makes it so you should always win                   |
 
 ## Installation (manual)
 

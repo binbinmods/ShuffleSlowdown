@@ -41,6 +41,10 @@ namespace ShuffleSlowdown
         [HarmonyPatch(typeof(CardPlayerManager), "MoveCo")]
         public static void MoveCo(ref CardPlayerManager __instance)
         {
+            if (!EnableMod.Value)
+            {
+                return;
+            }
             CardPlayerPackData _pack = Traverse.Create(__instance).Field("_pack").GetValue<CardPlayerPackData>();
             _pack.ModSpeed = ModSpeed.Value - 10;
             _pack.ModIterations = ModIterations.Value - 10;

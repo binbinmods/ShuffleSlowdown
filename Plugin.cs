@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
-using Obeliskial_Essentials;
+using System.Collections;
 // using static ShuffleSlowdown.EssentialsCompatibility;
 
 
@@ -41,7 +41,6 @@ namespace ShuffleSlowdown
         // If desired, you can create configs for users by creating a ConfigEntry object here, 
         // Configs allows users to specify certain things about the mod. 
         // The most common would be a flag to enable/disable portions of the mod or the entire mod.
-
         // You can use: config = Config.Bind() to set the title, default value, and description of the config.
         // It automatically creates the appropriate configs.
 
@@ -51,7 +50,7 @@ namespace ShuffleSlowdown
         public static ConfigEntry<int> ModSpeed { get; set; }
         public static ConfigEntry<int> ModIterations { get; set; }
         public static ConfigEntry<bool> DisableShuffle { get; set; }
-        public static ConfigEntry<bool> DisablePairsShuffle { get; set; }
+        // public static ConfigEntry<bool> DisablePairsShuffle { get; set; }
         // public static ConfigEntry<bool> EnablePerkChangeWhenever { get; set; }
 
         public static string PluginName;
@@ -97,28 +96,37 @@ namespace ShuffleSlowdown
             PluginGUID = PluginInfo.PLUGIN_GUID;
             if (EnableMod.Value)
             {
-                EssentialsCompatibility.EssentialsRegister();
+                if (EssentialsCompatibility.Enabled)
+                    EssentialsCompatibility.EssentialsRegister();
+                else
+                    LogInfo($"{PluginGUID} {PluginVersion} has loaded!");
                 harmony.PatchAll();
             }
         }
 
 
         // These are some functions to make debugging a tiny bit easier.
-        internal static void LogDebug(string msg)
+        internal static void LogDebug(string msg, [CallerMemberName] string caller = "")
         {
             if (EnableDebugging.Value)
             {
-                Log.LogDebug(debugBase + msg);
+                Log.LogDebug($"{debugBase}- {caller} - {msg}");
             }
-
         }
         internal static void LogInfo(string msg)
         {
             Log.LogInfo(debugBase + msg);
         }
-        internal static void LogError(string msg)
+        internal static void LogError(string msg, [CallerMemberName] string caller = "")
         {
-            Log.LogError(debugBase + msg);
+            Log.LogError($"{debugBase}- {caller} - {msg}");
+        }
+
+        public static IEnumerator RunAfter(IEnumerator original, Action action)
+        {
+            while (original.MoveNext())
+                yield return original.Current;
+            action();
         }
 
 
